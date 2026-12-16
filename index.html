@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 Farbod Yekta -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Farbod Yekta" />
+    <meta name="description" content="Find forgotten subscriptions and track what you save by cancelling them." />
+    <meta name="theme-color" content="#f3ecdf" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Slayer" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <title>Subscription Slayer</title>
+    <script>
+      try {
+        var saved = JSON.parse(localStorage.getItem('slayer.settings.v1') || 'null')
+        var theme = saved && (saved.theme === 'light' || saved.theme === 'dark')
+          ? saved.theme
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        document.documentElement.setAttribute('data-theme', theme)
+        var meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#12100e' : '#f3ecdf')
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <noscript>Subscription Slayer needs JavaScript. Your list stays on this device once it loads.</noscript>
+  </body>
+</html>
