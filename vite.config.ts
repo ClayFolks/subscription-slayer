@@ -19,7 +19,7 @@ export default defineConfig({
             name: 'Subscription Slayer',
             short_name: 'Slayer',
             description:
-              'Find forgotten subscriptions and track savings from cancelling them. Made by Farbod Yekta.',
+              'Find forgotten subscriptions and track savings from cancelling them. Made by Farbod Yekta. Built with AI assistance.',
             theme_color: '#12100e',
             background_color: '#12100e',
             display: 'standalone',
