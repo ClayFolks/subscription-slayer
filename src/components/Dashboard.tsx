@@ -5,6 +5,7 @@ import { CYCLE_SHORT, formatHours, formatRelative } from '../lib/format'
 import { formatMoney } from '../lib/money'
 import type { Category, Settings, Subscription } from '../lib/types'
 import { Donut } from './Donut'
+import { ProLock, ProPill, usePro } from '../pro'
 import { NumberField } from './NumberField'
 
 export function Dashboard({
@@ -26,6 +27,7 @@ export function Dashboard({
   onOpenRenewals: () => void
   onOpenSlay: () => void
 }) {
+  const pro = usePro()
   const today = new Date()
   const summary = summarize(subs, today, settings.hourlyWage)
   const soon = upcomingRenewals(subs, today, 7).slice(0, 4)
@@ -50,17 +52,24 @@ export function Dashboard({
             {summary.trialCount} free {summary.trialCount === 1 ? 'trial' : 'trials'} could add{' '}
             {formatMoney(summary.trialMonthly)}/mo if you let them convert.
           </p>
-        ) : null}
+      ) : null}
         <div className="actions">
           <button type="button" className="btn btn-primary" onClick={onAdd}>
             Add subscription
           </button>
           <button type="button" className="btn" onClick={onImport}>
-            Import CSV
+            Import CSV {!pro ? <ProPill /> : null}
           </button>
         </div>
       </section>
 
+      {!pro ? (
+        <div className="grid-2">
+          <ProLock feature="Category donut chart" title="By category" text="The category donut chart is part of Pro." />
+          <ProLock feature="Hours-of-work view" title="Hours of work" text="See what your subscriptions cost in hours of work. Part of Pro." />
+        </div>
+      ) : null}
+      {pro ? (
       <div className="grid-2">
         <section className="panel">
           <h2>By category</h2>
@@ -117,6 +126,7 @@ export function Dashboard({
           )}
         </section>
       </div>
+      ) : null}
 
       <div className="grid-2">
         <section className="panel">
@@ -140,6 +150,10 @@ export function Dashboard({
           </ul>
         </section>
 
+        {!pro ? (
+          <ProLock feature="Savings goal" title="Savings goal" text="Set a yearly savings goal and track the burn you cut. Part of Pro." />
+      ) : null}
+        {pro ? (
         <section className="panel goal">
           <div className="row-between">
             <h2>Savings goal</h2>
@@ -172,6 +186,7 @@ export function Dashboard({
           </p>
           {summary.realized > 0 ? <p className="muted">{formatMoney(summary.realized)} kept since you hit cancel.</p> : null}
         </section>
+        ) : null}
       </div>
     </div>
   )

@@ -4,6 +4,7 @@ import { CATEGORY_LABEL } from '../lib/categories'
 import { sortSubscriptions } from '../lib/calculations'
 import { CATEGORIES, type Category, type Subscription } from '../lib/types'
 import { SubCard } from './SubCard'
+import { ProPill, usePro } from '../pro'
 
 type Status = 'all' | 'paying' | 'trial' | 'slain'
 
@@ -26,6 +27,7 @@ export function SubscriptionList({
   onSlay: (sub: Subscription) => void
   onRestore: (sub: Subscription) => void
 }) {
+  const pro = usePro()
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState<Status>('all')
   const today = useMemo(() => new Date(), [])
@@ -57,7 +59,7 @@ export function SubscriptionList({
           onChange={(event) => setQuery(event.target.value)}
         />
         <div className="actions">
-          <button type="button" className="btn" onClick={onImport}>Import CSV</button>
+          <button type="button" className="btn" onClick={onImport}>Import CSV {!pro ? <ProPill /> : null}</button>
           <button type="button" className="btn btn-primary" onClick={onAdd}>Add</button>
         </div>
       </div>

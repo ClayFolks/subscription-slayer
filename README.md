@@ -8,6 +8,34 @@ Created by Farbod Yekta.
 
 No account, no backend, and no API keys. The list lives in this browser.
 
+## Free vs. Pro
+
+The web app is free for its core features (about 28% of the features). A one-time license key unlocks the rest.
+
+**Free for everyone:**
+
+- Add, edit and delete up to 5 subscriptions manually
+- Dashboard with monthly and yearly totals
+- Renewals tab: 7-day timeline with free-trial highlights
+- Light/dark theme, mobile layout, offline PWA
+
+**Pro unlocks:**
+
+- Unlimited subscriptions (6th and beyond)
+- CSV import with recurring-charge detection
+- Category donut chart and hours-of-work view
+- 30-day renewal timeline
+- .ics calendar export of renewals
+- Slay mode with cancellation checklist and yearly burn cut
+- What-if simulator and savings goal
+- JSON backup and restore
+
+- [$4.99 App Pro License](https://payhip.com/b/3I5cf)
+- [$19.99 ClayFolks All-Access Pass (All 12 Apps)](https://payhip.com/b/DQT94)
+
+To activate, click **Unlock Pro** in the app and paste the license key from your Payhip download PDF.
+The key is checked on your device, and Pro stays unlocked in that browser until you click **Clear / Lock**.
+
 ## Features
 
 - Add, edit, and delete subscriptions: name, price, weekly / monthly / quarterly / yearly billing, next renewal, category, and a free-trial flag.

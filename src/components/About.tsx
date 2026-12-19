@@ -1,6 +1,7 @@
 /* Copyright (c) 2026 Farbod Yekta */
 import { NumberField } from './NumberField'
 import type { Settings } from '../lib/types'
+import { ProPill, requirePro, usePro } from '../pro'
 
 export function AboutScreen({
   settings,
@@ -19,6 +20,8 @@ export function AboutScreen({
   onErase: () => void
   onInstall?: () => void
 }) {
+  const pro = usePro()
+
   return (
     <div className="stack">
       <header className="page-head">
@@ -75,14 +78,20 @@ export function AboutScreen({
         <p className="muted">JSON stays on this device until you download it. Restoring replaces what is here.</p>
         <div className="actions wrap">
           <button type="button" className="btn btn-primary" onClick={onExport}>
-            Export backup
+            Export backup {!pro ? <ProPill /> : null}
           </button>
-          <label className="btn">
-            Restore backup
+          <label
+            className="btn"
+            onClick={(event) => {
+              if (!pro && !requirePro('JSON backup and restore')) event.preventDefault()
+            }}
+          >
+            Restore backup {!pro ? <ProPill /> : null}
             <input
               className="sr-only"
               type="file"
               accept="application/json,.json"
+              disabled={!pro}
               onChange={(event) => {
                 const file = event.target.files?.[0]
                 if (file) onRestore(file)

@@ -4,12 +4,15 @@ import { createRoot } from 'react-dom/client'
 import { registerSW } from 'virtual:pwa-register'
 import { App } from './App'
 import { StoreProvider } from './store'
+import { initPro } from './pro'
 import '@fontsource/bricolage-grotesque/700.css'
 import '@fontsource/bricolage-grotesque/800.css'
 import '@fontsource/outfit/400.css'
 import '@fontsource/outfit/500.css'
 import '@fontsource/outfit/700.css'
 import './styles.css'
+
+initPro('Free · up to 5 subscriptions')
 
 if (import.meta.env.PROD) {
   registerSW({ immediate: true })

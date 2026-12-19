@@ -11,6 +11,7 @@ import { SubscriptionForm } from './components/SubscriptionForm'
 import { SubscriptionList } from './components/SubscriptionList'
 import { Timeline } from './components/Timeline'
 import { useStore } from './store'
+import { FREE_SUB_LIMIT, ProLock, requirePro, usePro } from './pro'
 import { exportBackup } from './lib/backup'
 import { upcomingRenewals, yearlyCost } from './lib/calculations'
 import { downloadText } from './lib/download'
@@ -48,6 +49,17 @@ export function App() {
   const [confirm, setConfirm] = useState<ConfirmState | null>(null)
   const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null)
   const dueSoon = upcomingRenewals(store.subs, new Date(), 7).length
+  const pro = usePro()
+
+  function openAdd() {
+    if (!pro && store.subs.length >= FREE_SUB_LIMIT && !requirePro('More than 5 subscriptions')) return
+    setForm('new')
+  }
+
+  function openImport() {
+    if (!pro && !requirePro('CSV import')) return
+    setImportOpen(true)
+  }
 
   useEffect(() => {
     const titles: Record<Tab, string> = {
@@ -83,6 +95,7 @@ export function App() {
   }
 
   function askSlay(sub: Subscription) {
+    if (!pro && !requirePro('Slay mode')) return
     const yearly = formatMoney(yearlyCost(sub.price, sub.cycle))
     setConfirm({
       title: `Slay ${sub.name}?`,
@@ -114,8 +127,8 @@ export function App() {
           subs={store.subs}
           settings={store.settings}
           onSettings={store.setSettings}
-          onAdd={() => setForm('new')}
-          onImport={() => setImportOpen(true)}
+          onAdd={openAdd}
+          onImport={openImport}
           onCategory={(next) => {
             setCategory(next)
             openTab('subs')
@@ -129,20 +142,29 @@ export function App() {
           subs={store.subs}
           category={category}
           onCategory={setCategory}
-          onAdd={() => setForm('new')}
-          onImport={() => setImportOpen(true)}
+          onAdd={openAdd}
+          onImport={openImport}
           onEdit={setForm}
           onSlay={askSlay}
-          onRestore={(sub) => store.restoreSubscription(sub.id)}
+          onRestore={(sub) => {
+            if (!pro && !requirePro('Slay mode')) return
+            store.restoreSubscription(sub.id)
+          }}
         />
       ) : null}
       {tab === 'renewals' ? (
         <Timeline
           subs={store.subs}
-          onExport={() => downloadText('subscription-renewals.ics', buildIcs(store.subs), 'text/calendar')}
+          onExport={() => {
+            if (!pro && !requirePro('.ics calendar export')) return
+            downloadText('subscription-renewals.ics', buildIcs(store.subs), 'text/calendar')
+          }}
         />
       ) : null}
-      {tab === 'slay' ? (
+      {tab === 'slay' && !pro ? (
+        <ProLock feature="Slay mode" title="Slay mode" text="The cancellation checklist and yearly burn cut are part of Pro. Free still lets you delete any subscription from its edit form." />
+      ) : null}
+      {tab === 'slay' && pro ? (
         <SlayMode
           subs={store.subs}
           settings={store.settings}
@@ -152,7 +174,10 @@ export function App() {
           onToggle={store.toggleCheck}
         />
       ) : null}
-      {tab === 'lab' ? (
+      {tab === 'lab' && !pro ? (
+        <ProLock feature="What-if simulator" title="What-if simulator" text="Try cutting subscriptions and see the savings before you cancel. Part of Pro." />
+      ) : null}
+      {tab === 'lab' && pro ? (
         <Simulator
           subs={store.subs}
           settings={store.settings}
@@ -173,6 +198,7 @@ export function App() {
           settings={store.settings}
           onSettings={store.setSettings}
           onExport={() => {
+            if (!pro && !requirePro('JSON backup and restore')) return
             const file = exportBackup({
               subscriptions: store.subs,
               settings: store.settings,
@@ -181,6 +207,7 @@ export function App() {
             downloadText('subscription-slayer-backup.json', JSON.stringify(file, null, 2), 'application/json')
           }}
           onRestore={(file) => {
+            if (!pro && !requirePro('JSON backup and restore')) return
             void file.text().then((text) => {
               setConfirm({
                 title: 'Replace what is on this device?',
